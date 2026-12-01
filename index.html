@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTools Hub | All-in-One Free Online Calculators & Tools</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Devanagari for crisp Hindi & English rendering -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+        }
+        /* Custom smooth range slider styling */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            background: #e2e8f0;
+            height: 0.45rem;
+            border-radius: 9999px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -5px;
+            background-color: #4f46e5;
+            height: 1.15rem;
+            width: 1.15rem;
+            border-radius: 9999px;
+            border: 2px solid #ffffff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        /* AdSense Placeholder Pattern */
+        .ad-slot-pattern {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Owner Monetization Tip Top Banner (Dismissible) -->
+    <div id="owner-tip-banner" class="bg-indigo-900 text-indigo-100 text-xs sm:text-sm py-2 px-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <span class="bg-amber-400 text-slate-900 font-bold px-2 py-0.5 rounded text-[11px] uppercase tracking-wider shrink-0">Owner Tip</span>
+                <p id="owner-tip-text">Ready for AdSense! Replace the dashed "Ad Space" boxes with your Google AdSense script code to start earning.</p>
+            </div>
+            <button onclick="document.getElementById('owner-tip-banner').remove()" class="text-indigo-300 hover:text-white p-1 rounded-lg transition" aria-label="Close banner">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Sticky Header / Navigation -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTool('emi')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 flex items-center justify-center text-white shadow-md shadow-indigo-200">
+                    <i data-lucide="calculator" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="font-extrabold text-xl tracking-tight text-slate-900">SmartTools<span class="text-indigo-600">Hub</span></span>
+                    <span class="hidden sm:block text-[11px] text-slate-500 font-medium -mt-1" data-i18n="tagline">Free Daily Calculators & Utilities</span>
+                </div>
+            </div>
+
+            <!-- Right Actions: Language Switcher -->
+            <div class="flex items-center gap-3">
+                <div class="bg-slate-100 p-1 rounded-xl border border-slate-200 flex items-center" role="group" aria-label="Language Switcher">
+                    <button id="btn-lang-en" onclick="setLanguage('en')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-indigo-600 shadow-sm">
+                        English
+                    </button>
+                    <button id="btn-lang-hi" onclick="setLanguage('hi')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+                        हिंदी
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Top Leaderboard Ad Placement (728x90 Responsive) -->
+    <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6">
+        <div class="ad-slot-pattern border-2 border-dashed border-slate-300 rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center text-center min-h-[90px]">
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-0.5" data-i18n="adLabel">Advertisement</span>
+            <p class="text-xs sm:text-sm font-medium text-slate-500" data-i18n="adLeaderboardDesc">Google AdSense Leaderboard Banner (728×90 / Responsive)</p>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        
+        <!-- Hero Heading -->
+        <div class="mb-6 sm:mb-8 text-center sm:text-left">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" data-i18n="heroTitle">
+                Fast, Accurate & Free Online Utility Tools
+            </h1>
+            <p class="text-slate-600 mt-1.5 text-sm sm:text-base max-w-2xl" data-i18n="heroSubtitle">
+                Calculate Loan EMI, GST, Exact Age, Health BMI, and Word Counts instantly in English & Hindi.
+            </p>
+        </div>
+
+        <!-- Tool Navigation Pills (Scrollable on Mobile) -->
+        <nav class="flex overflow-x-auto pb-2 mb-6 gap-2.5 no-scrollbar" aria-label="Tools Navigation">
+            <button onclick="switchTool('emi')" id="tab-emi" class="tool-tab flex items-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm whitespace-nowrap transition-all bg-indigo-600 text-white shadow-md shadow-indigo-200">
+                <i data-lucide="landmark" class="w-4 h-4"></i>
+                <span data-i18n="navEmi">EMI Calculator</span>
+            </button>
+            <button onclick="switchTool('gst')" id="tab-gst" class="tool-tab flex items-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50">
+                <i data-lucide="percent" class="w-4 h-4"></i>
+                <span data-i18n="navGst">GST Calculator</span>
+            </button>
+            <button onclick="switchTool('age')" id="tab-age" class="tool-tab flex items-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50">
+                <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                <span data-i18n="navAge">Age Calculator</span>
+            </button>
+            <button onclick="switchTool('bmi')" id="tab-bmi" class="tool-tab flex items-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50">
+                <i data-lucide="activity" class="w-4 h-4"></i>
+                <span data-i18n="navBmi">BMI Calculator</span>
+            </button>
+            <button onclick="switchTool('word')" id="tab-word" class="tool-tab flex items-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50">
+                <i data-lucide="file-text" class="w-4 h-4"></i>
+                <span data-i18n="navWord">Word Counter</span>
+            </button>
+        </nav>
+
+        <!-- Main Grid: Tool Workspace (Left 8 cols) + Sidebar Ads & Quick Links (Right 4 cols) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            
+            <!-- Left Workspace Area -->
+            <div class="lg:col-span-8 space-y-6">
+                
+                <!-- 1. EMI CALCULATOR SECTION -->
+                <section id="section-emi" class="tool-section bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900" data-i18n="emiTitle">Loan EMI Calculator</h2>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5" data-i18n="emiDesc">Plan your Home, Car, or Personal Loan monthly installments</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="landmark" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Inputs -->
+                        <div class="space-y-5">
+                            <!-- Loan Amount -->
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label for="emi-amount" class="text-sm font-semibold text-slate-700" data-i18n="loanAmount">Loan Amount (₹)</label>
+                                    <input type="number" id="emi-amount" value="500000" min="10000" max="10000000" step="5000" oninput="syncSlider('emi-amount', 'emi-amount-slider'); calculateEMI()" class="w-32 text-right font-bold text-indigo-600 bg-indigo-50/70 border border-indigo-200 rounded-lg px-2.5 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                </div>
+                                <input type="range" id="emi-amount-slider" value="500000" min="10000" max="10000000" step="10000" oninput="syncInput('emi-amount-slider', 'emi-amount'); calculateEMI()" class="w-full">
+                                <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                    <span>₹10K</span>
+                                    <span>₹50L</span>
+                                    <span>₹1Cr</span>
+                                </div>
+                            </div>
+
+                            <!-- Interest Rate -->
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label for="emi-rate" class="text-sm font-semibold text-slate-700" data-i18n="interestRate">Interest Rate (% p.a.)</label>
+                                    <input type="number" id="emi-rate" value="8.5" min="1" max="30" step="0.1" oninput="syncSlider('emi-rate', 'emi-rate-slider'); calculateEMI()" class="w-24 text-right font-bold text-indigo-600 bg-indigo-50/70 border border-indigo-200 rounded-lg px-2.5 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                </div>
+                                <input type="range" id="emi-rate-slider" value="8.5" min="1" max="30" step="0.1" oninput="syncInput('emi-rate-slider', 'emi-rate'); calculateEMI()" class="w-full">
+                                <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                    <span>1%</span>
+                                    <span>15%</span>
+                                    <span>30%</span>
+                                </div>
+                            </div>
+
+                            <!-- Tenure -->
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label for="emi-tenure" class="text-sm font-semibold text-slate-700" data-i18n="loanTenure">Loan Tenure (Years)</label>
+                                    <input type="number" id="emi-tenure" value="5" min="1" max="30" step="1" oninput="syncSlider('emi-tenure', 'emi-tenure-slider'); calculateEMI()" class="w-24 text-right font-bold text-indigo-600 bg-indigo-50/70 border border-indigo-200 rounded-lg px-2.5 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                </div>
+                                <input type="range" id="emi-tenure-slider" value="5" min="1" max="30" step="1" oninput="syncInput('emi-tenure-slider', 'emi-tenure'); calculateEMI()" class="w-full">
+                                <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                    <span>1 Yr</span>
+                                    <span>15 Yrs</span>
+                                    <span>30 Yrs</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Results Card -->
+                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 flex flex-col justify-between">
+                            <div>
+                                <div class="text-center pb-4 border-b border-slate-200">
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500" data-i18n="monthlyEmi">Monthly EMI</span>
+                                    <div id="emi-monthly-result" class="text-3xl font-extrabold text-indigo-600 mt-1">₹10,258</div>
+                                </div>
+
+                                <div class="space-y-3 mt-4 text-sm">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-slate-600 flex items-center gap-2">
+                                            <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                                            <span data-i18n="principalAmount">Principal Amount</span>
+                                        </span>
+                                        <span id="emi-principal-result" class="font-bold text-slate-800">₹5,00,000</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-slate-600 flex items-center gap-2">
+                                            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                                            <span data-i18n="totalInterest">Total Interest</span>
+                                        </span>
+                                        <span id="emi-interest-result" class="font-bold text-amber-600">₹1,15,496</span>
+                                    </div>
+                                    <div class="flex justify-between items-center pt-2 border-t border-slate-200">
+                                        <span class="font-semibold text-slate-800" data-i18n="totalPayment">Total Payment</span>
+                                        <span id="emi-total-result" class="font-extrabold text-slate-900">₹6,15,496</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Visual Breakdown Bar -->
+                            <div class="mt-5">
+                                <div class="w-full h-3 bg-amber-400 rounded-full overflow-hidden flex">
+                                    <div id="emi-bar-principal" class="bg-indigo-600 h-full transition-all duration-300" style="width: 81%"></div>
+                                </div>
+                                <div class="flex justify-between text-[11px] font-medium text-slate-500 mt-1.5">
+                                    <span id="emi-principal-pct">Principal: 81%</span>
+                                    <span id="emi-interest-pct">Interest: 19%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. GST CALCULATOR SECTION -->
+                <section id="section-gst" class="tool-section hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900" data-i18n="gstTitle">Indian GST Calculator</h2>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5" data-i18n="gstDesc">Calculate Inclusive or Exclusive GST with CGST & SGST breakdown</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="percent" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Inputs -->
+                        <div class="space-y-5">
+                            <div>
+                                <label for="gst-amount" class="block text-sm font-semibold text-slate-700 mb-2" data-i18n="enterAmount">Enter Amount (₹)</label>
+                                <input type="number" id="gst-amount" value="10000" min="0" oninput="calculateGST()" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-lg font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+
+                            <!-- GST Rate Slabs -->
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2" data-i18n="selectGstSlab">Select GST Slab (%)</label>
+                                <div class="grid grid-cols-4 gap-2">
+                                    <button type="button" onclick="setGstRate(5)" class="gst-rate-btn py-2.5 rounded-xl font-bold text-sm border border-slate-200 bg-slate-50 text-slate-700 hover:bg-indigo-50" data-rate="5">5%</button>
+                                    <button type="button" onclick="setGstRate(12)" class="gst-rate-btn py-2.5 rounded-xl font-bold text-sm border border-slate-200 bg-slate-50 text-slate-700 hover:bg-indigo-50" data-rate="12">12%</button>
+                                    <button type="button" onclick="setGstRate(18)" class="gst-rate-btn py-2.5 rounded-xl font-bold text-sm border-2 border-indigo-600 bg-indigo-600 text-white" data-rate="18">18%</button>
+                                    <button type="button" onclick="setGstRate(28)" class="gst-rate-btn py-2.5 rounded-xl font-bold text-sm border border-slate-200 bg-slate-50 text-slate-700 hover:bg-indigo-50" data-rate="28">28%</button>
+                                </div>
+                            </div>
+
+                            <!-- Tax Type Toggle -->
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2" data-i18n="taxType">Calculation Type</label>
+                                <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1.5 rounded-xl">
+                                    <button type="button" id="gst-type-exclusive" onclick="setGstType('exclusive')" class="py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-indigo-600 shadow-sm transition" data-i18n="gstExclusive">
+                                        Exclusive (Add GST)
+                                    </button>
+                                    <button type="button" id="gst-type-inclusive" onclick="setGstType('inclusive')" class="py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition" data-i18n="gstInclusive">
+                                        Inclusive (Remove GST)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Results -->
+                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 flex flex-col justify-center space-y-3.5">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-slate-600" data-i18n="netAmount">Net Amount</span>
+                                <span id="gst-net-result" class="text-base font-bold text-slate-800">₹10,000.00</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-slate-600" data-i18n="totalGst">Total GST</span>
+                                <span id="gst-tax-result" class="text-base font-bold text-emerald-600">+ ₹1,800.00</span>
+                            </div>
+                            <div class="bg-white rounded-xl p-3 border border-slate-200/80 space-y-1.5 text-xs">
+                                <div class="flex justify-between text-slate-500">
+                                    <span id="cgst-label">CGST (9%)</span>
+                                    <span id="cgst-result" class="font-semibold text-slate-700">₹900.00</span>
+                                </div>
+                                <div class="flex justify-between text-slate-500">
+                                    <span id="sgst-label">SGST (9%)</span>
+                                    <span id="sgst-result" class="font-semibold text-slate-700">₹900.00</span>
+                                </div>
+                            </div>
+                            <div class="pt-3 border-t border-slate-200 flex justify-between items-center">
+                                <span class="text-base font-bold text-slate-900" data-i18n="postGstTotal">Total Amount</span>
+                                <span id="gst-total-result" class="text-2xl font-extrabold text-indigo-600">₹11,800.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. AGE CALCULATOR SECTION -->
+                <section id="section-age" class="tool-section hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900" data-i18n="ageTitle">Exact Age Calculator</h2>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5" data-i18n="ageDesc">Find your exact age in years, months, days & next birthday countdown</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="calendar-days" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label for="age-dob" class="block text-sm font-semibold text-slate-700 mb-2" data-i18n="dobLabel">Date of Birth</label>
+                            <input type="date" id="age-dob" value="1998-08-15" onchange="calculateAge()" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="age-target" class="block text-sm font-semibold text-slate-700 mb-2" data-i18n="targetDateLabel">Calculate Age On</label>
+                            <input type="date" id="age-target" onchange="calculateAge()" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+
+                    <!-- Age Output Cards -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 text-center">
+                        <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-4">
+                            <div id="age-years" class="text-2xl sm:text-4xl font-extrabold text-indigo-600">28</div>
+                            <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1" data-i18n="years">Years</div>
+                        </div>
+                        <div class="bg-blue-50 border border-blue-100 rounded-2xl p-4">
+                            <div id="age-months" class="text-2xl sm:text-4xl font-extrabold text-blue-600">3</div>
+                            <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1" data-i18n="months">Months</div>
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-4">
+                            <div id="age-days" class="text-2xl sm:text-4xl font-extrabold text-emerald-600">16</div>
+                            <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1" data-i18n="days">Days</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 bg-slate-50 rounded-xl p-4 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm">
+                        <span class="text-slate-600 font-medium" data-i18n="nextBirthdayLabel">Next Birthday Countdown:</span>
+                        <span id="next-birthday-result" class="font-bold text-indigo-600">256 Days remaining</span>
+                    </div>
+                </section>
+
+                <!-- 4. BMI CALCULATOR SECTION -->
+                <section id="section-bmi" class="tool-section hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900" data-i18n="bmiTitle">Health BMI Calculator</h2>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5" data-i18n="bmiDesc">Check your Body Mass Index and ideal healthy weight range</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="activity" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                        <div class="space-y-5">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <label for="bmi-height" class="text-sm font-semibold text-slate-700" data-i18n="heightLabel">Height (cm)</label>
+                                    <span id="bmi-height-val" class="text-sm font-bold text-indigo-600">170 cm</span>
+                                </div>
+                                <input type="range" id="bmi-height" value="170" min="100" max="230" oninput="calculateBMI()" class="w-full">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <label for="bmi-weight" class="text-sm font-semibold text-slate-700" data-i18n="weightLabel">Weight (kg)</label>
+                                    <span id="bmi-weight-val" class="text-sm font-bold text-indigo-600">68 kg</span>
+                                </div>
+                                <input type="range" id="bmi-weight" value="68" min="25" max="180" oninput="calculateBMI()" class="w-full">
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 text-center">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500" data-i18n="yourBmi">Your BMI Score</span>
+                            <div id="bmi-score" class="text-4xl font-extrabold text-slate-900 my-2">23.5</div>
+                            <span id="bmi-badge" class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">
+                                Normal Weight
+                            </span>
+                            <p id="bmi-ideal-range" class="text-xs text-slate-500 mt-3">Healthy weight for your height: 53.5 kg – 72.0 kg</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. WORD & CHARACTER COUNTER SECTION -->
+                <section id="section-word" class="tool-section hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900" data-i18n="wordTitle">Word & Character Counter</h2>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5" data-i18n="wordDesc">Real-time text analyzer for writers, students & social media</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="copyWordText()" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-100 text-xs font-semibold flex items-center gap-1.5 transition">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span data-i18n="copyBtn">Copy</span>
+                            </button>
+                            <button onclick="clearWordText()" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 text-xs font-semibold flex items-center gap-1.5 transition">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                <span data-i18n="clearBtn">Clear</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Stats Bar -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                            <div id="stat-words" class="text-xl font-extrabold text-indigo-600">0</div>
+                            <div class="text-xs font-medium text-slate-500" data-i18n="wordsCount">Words</div>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                            <div id="stat-chars" class="text-xl font-extrabold text-blue-600">0</div>
+                            <div class="text-xs font-medium text-slate-500" data-i18n="charsCount">Characters</div>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                            <div id="stat-sentences" class="text-xl font-extrabold text-emerald-600">0</div>
+                            <div class="text-xs font-medium text-slate-500" data-i18n="sentencesCount">Sentences</div>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                            <div id="stat-readtime" class="text-xl font-extrabold text-amber-600">0s</div>
+                            <div class="text-xs font-medium text-slate-500" data-i18n="readTime">Read Time</div>
+                        </div>
+                    </div>
+
+                    <textarea id="word-input" rows="6" oninput="analyzeText()" placeholder="Type or paste your English or Hindi text here..." class="w-full rounded-xl border border-slate-300 p-4 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                    <div id="copy-toast" class="hidden mt-2 text-xs font-semibold text-emerald-600 flex items-center gap-1">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span data-i18n="copiedMsg">Text copied to clipboard!</span>
+                    </div>
+                </section>
+
+                <!-- In-Article / Below-Tool AdSense Slot -->
+                <div class="ad-slot-pattern border-2 border-dashed border-slate-300 rounded-2xl p-6 flex flex-col items-center justify-center text-center min-h-[140px]">
+                    <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1" data-i18n="adLabel">Advertisement</span>
+                    <p class="text-sm font-medium text-slate-600" data-i18n="adInContentDesc">High-CTR In-Content Responsive Display Ad</p>
+                    <span class="text-xs text-slate-400 mt-1">Google AdSense Auto-Responsive Unit</span>
+                </div>
+
+                <!-- SEO Content / How It Works Section (Crucial for Google Ranking & AdSense Approval) -->
+                <article class="bg-white rounded-2xl border border-slate-200 p-6 space-y-3">
+                    <h3 class="text-lg font-bold text-slate-900" data-i18n="seoHeading">Why Use SmartTools Hub Calculators?</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="seoPara1">
+                        SmartTools Hub provides instant, 100% free financial, health, and productivity calculators designed for Indian and global users. Whether you are planning a home loan EMI, verifying GST invoices, or writing articles in Hindi or English, our tools deliver accurate results in real time without storing your personal data.
+                    </p>
+                </article>
+            </div>
+
+            <!-- Right Sidebar (Sticky Ad + Popular Tools) -->
+            <aside class="lg:col-span-4 space-y-6">
+                
+                <!-- Sidebar Square/Vertical Ad Placement (300x250 / 300x600) -->
+                <div class="ad-slot-pattern border-2 border-dashed border-slate-300 rounded-2xl p-5 flex flex-col items-center justify-center text-center min-h-[260px]">
+                    <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1" data-i18n="adLabel">Advertisement</span>
+                    <div class="w-12 h-12 rounded-full bg-slate-200/70 flex items-center justify-center text-slate-400 my-2">
+                        <i data-lucide="megaphone" class="w-6 h-6"></i>
+                    </div>
+                    <p class="text-sm font-semibold text-slate-600" data-i18n="adSidebarDesc">Sidebar Rectangle Ad (300×250)</p>
+                    <p class="text-xs text-slate-400 mt-1 max-w-[220px]" data-i18n="adSidebarSub">Highest earning AdSense placement on desktop screens</p>
+                </div>
+
+                <!-- Quick Tool Directory Card -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                    <h3 class="font-bold text-slate-900 text-base mb-3 flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-indigo-600"></i>
+                        <span data-i18n="popularToolsTitle">All Free Tools</span>
+                    </h3>
+                    <ul class="space-y-2 text-sm">
+                        <li>
+                            <button onclick="switchTool('emi')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 font-medium flex items-center justify-between transition">
+                                <span data-i18n="navEmi">EMI Calculator</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button onclick="switchTool('gst')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 font-medium flex items-center justify-between transition">
+                                <span data-i18n="navGst">GST Calculator</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button onclick="switchTool('age')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 font-medium flex items-center justify-between transition">
+                                <span data-i18n="navAge">Age Calculator</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button onclick="switchTool('bmi')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 font-medium flex items-center justify-between transition">
+                                <span data-i18n="navBmi">BMI Calculator</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button onclick="switchTool('word')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 font-medium flex items-center justify-between transition">
+                                <span data-i18n="navWord">Word Counter</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+            </aside>
+        </div>
+    </main>
+
+    <!-- Footer with Mandatory AdSense Approval Links (About, Privacy Policy, Contact) -->
+    <footer class="bg-white border-t border-slate-200 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="text-center sm:text-left">
+                    <span class="font-extrabold text-lg text-slate-900">SmartTools<span class="text-indigo-600">Hub</span></span>
+                    <p class="text-xs text-slate-500 mt-1" data-i18n="footerCopyright">© 2026 SmartTools Hub. All rights reserved.</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-5 text-xs sm:text-sm font-medium text-slate-600">
+                    <button onclick="openPolicyModal('about')" class="hover:text-indigo-600 transition" data-i18n="aboutUs">About Us</button>
+                    <button onclick="openPolicyModal('privacy')" class="hover:text-indigo-600 transition" data-i18n="privacyPolicy">Privacy Policy</button>
+                    <button onclick="openPolicyModal('contact')" class="hover:text-indigo-600 transition" data-i18n="contactUs">Contact Us</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for About / Privacy Policy / Contact (Essential for AdSense Approval) -->
+    <div id="info-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                <h3 id="modal-title" class="text-lg font-bold text-slate-900">Privacy Policy</h3>
+                <button onclick="closePolicyModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="modal-body" class="text-sm text-slate-600 space-y-3 leading-relaxed max-h-[60vh] overflow-y-auto">
+                <!-- Dynamic Modal Content -->
+            </div>
+            <div class="mt-6 flex justify-end">
+                <button onclick="closePolicyModal()" class="px-5 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition" data-i18n="closeBtn">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // State Variables
+        let currentLang = 'en';
+        let currentGstRate = 18;
+        let currentGstType = 'exclusive';
+
+        // Complete English & Hindi Dictionary
+        const translations = {
+            en: {
+                tagline: "Free Daily Calculators & Utilities",
+                adLabel: "Advertisement",
+                adLeaderboardDesc: "Google AdSense Leaderboard Banner (728×90 / Responsive)",
+                adInContentDesc: "High-CTR In-Content Responsive Display Ad",
+                adSidebarDesc: "Sidebar Rectangle Ad (300×250)",
+                adSidebarSub: "Highest earning AdSense placement on desktop screens",
+                heroTitle: "Fast, Accurate & Free Online Utility Tools",
+                heroSubtitle: "Calculate Loan EMI, GST, Exact Age, Health BMI, and Word Counts instantly in English & Hindi.",
+                navEmi: "EMI Calculator",
+                navGst: "GST Calculator",
+                navAge: "Age Calculator",
+                navBmi: "BMI Calculator",
+                navWord: "Word Counter",
+                emiTitle: "Loan EMI Calculator",
+                emiDesc: "Plan your Home, Car, or Personal Loan monthly installments",
+                loanAmount: "Loan Amount (₹)",
+                interestRate: "Interest Rate (% p.a.)",
+                loanTenure: "Loan Tenure (Years)",
+                monthlyEmi: "Monthly EMI",
+                principalAmount: "Principal Amount",
+                totalInterest: "Total Interest",
+                totalPayment: "Total Payment",
+                gstTitle: "Indian GST Calculator",
+                gstDesc: "Calculate Inclusive or Exclusive GST with CGST & SGST breakdown",
+                enterAmount: "Enter Amount (₹)",
+                selectGstSlab: "Select GST Slab (%)",
+                taxType: "Calculation Type",
+                gstExclusive: "Exclusive (Add GST)",
+                gstInclusive: "Inclusive (Remove GST)",
+                netAmount: "Net Amount",
+                totalGst: "Total GST",
+                postGstTotal: "Total Amount",
+                ageTitle: "Exact Age Calculator",
+                ageDesc: "Find your exact age in years, months, days & next birthday countdown",
+                dobLabel: "Date of Birth",
+                targetDateLabel: "Calculate Age On",
+                years: "Years",
+                months: "Months",
+                days: "Days",
+                nextBirthdayLabel: "Next Birthday Countdown:",
+                bmiTitle: "Health BMI Calculator",
+                bmiDesc: "Check your Body Mass Index and ideal healthy weight range",
+                heightLabel: "Height (cm)",
+                weightLabel: "Weight (kg)",
+                yourBmi: "Your BMI Score",
+                wordTitle: "Word & Character Counter",
+                wordDesc: "Real-time text analyzer for writers, students & social media",
+                copyBtn: "Copy",
+                clearBtn: "Clear",
+                wordsCount: "Words",
+                charsCount: "Characters",
+                sentencesCount: "Sentences",
+                readTime: "Read Time",
+                copiedMsg: "Text copied to clipboard!",
+                seoHeading: "Why Use SmartTools Hub Calculators?",
+                seoPara1: "SmartTools Hub provides instant, 100% free financial, health, and productivity calculators designed for Indian and global users. Whether you are planning a home loan EMI, verifying GST invoices, or writing articles in Hindi or English, our tools deliver accurate results in real time without storing your personal data.",
+                popularToolsTitle: "All Free Tools",
+                footerCopyright: "© 2026 SmartTools Hub. All rights reserved.",
+                aboutUs: "About Us",
+                privacyPolicy: "Privacy Policy",
+                contactUs: "Contact Us",
+                closeBtn: "Close"
+            },
+            hi: {
+                tagline: "मुफ्त दैनिक कैलकुलेटर और टूल्स",
+                adLabel: "विज्ञापन (Advertisement)",
+                adLeaderboardDesc: "गूगल एडसेंस लीडरबोर्ड बैनर (728×90 / रिस्पॉन्सिव)",
+                adInContentDesc: "हाई-CTR इन-कंटेंट रिस्पॉन्सिव विज्ञापन स्थान",
+                adSidebarDesc: "साइडबार विज्ञापन (300×250)",
+                adSidebarSub: "डेस्कटॉप पर सबसे अधिक कमाई करने वाला एडसेंस स्थान",
+                heroTitle: "तेज़, सटीक और मुफ्त ऑनलाइन यूटिलिटी टूल्स",
+                heroSubtitle: "लोन EMI, GST, सही उम्र, BMI और शब्दों की गिनती हिंदी और अंग्रेजी में तुरंत करें।",
+                navEmi: "ईएमआई कैलकुलेटर",
+                navGst: "जीएसटी कैलकुलेटर",
+                navAge: "उम्र कैलकुलेटर",
+                navBmi: "बीएमआई कैलकुलेटर",
+                navWord: "शब्द काउंटर",
+                emiTitle: "लोन ईएमआई (EMI) कैलकुलेटर",
+                emiDesc: "अपने होम, कार या पर्सनल लोन की मासिक किस्त की गणना करें",
+                loanAmount: "लोन राशि (₹)",
+                interestRate: "ब्याज दर (% वार्षिक)",
+                loanTenure: "लोन अवधि (वर्ष)",
+                monthlyEmi: "मासिक ईएमआई (EMI)",
+                principalAmount: "मूल राशि (Principal)",
+                totalInterest: "कुल ब्याज",
+                totalPayment: "कुल भुगतान राशि",
+                gstTitle: "भारतीय जीएसटी (GST) कैलकुलेटर",
+                gstDesc: "CGST और SGST विवरण के साथ जीएसटी की गणना करें",
+                enterAmount: "राशि दर्ज करें (₹)",
+                selectGstSlab: "जीएसटी स्लैब चुनें (%)",
+                taxType: "गणना का प्रकार",
+                gstExclusive: "जीएसटी जोड़ें (Exclusive)",
+                gstInclusive: "जीएसटी हटाएं (Inclusive)",
+                netAmount: "शुद्ध राशि (Net Amount)",
+                totalGst: "कुल जीएसटी (GST)",
+                postGstTotal: "कुल अंतिम राशि",
+                ageTitle: "सटीक उम्र (Age) कैलकुलेटर",
+                ageDesc: "वर्ष, महीने, दिन और अगले जन्मदिन की उलटी गिनती जानें",
+                dobLabel: "जन्म तिथि (Date of Birth)",
+                targetDateLabel: "आज की तारीख / लक्ष्य तिथि",
+                years: "वर्ष",
+                months: "महीने",
+                days: "दिन",
+                nextBirthdayLabel: "अगले जन्मदिन में शेष दिन:",
+                bmiTitle: "हेल्थ बीएमआई (BMI) कैलकुलेटर",
+                bmiDesc: "अपने बॉडी मास इंडेक्स और स्वस्थ वजन की जांच करें",
+                heightLabel: "ऊंचाई (सेमी / cm)",
+                weightLabel: "वजन (किग्रा / kg)",
+                yourBmi: "आपका बीएमआई स्कोर",
+                wordTitle: "शब्द और अक्षर काउंटर",
+                wordDesc: "लेखकों, छात्रों और सोशल मीडिया के लिए रीयल-टाइम टेक्स्ट काउंटर",
+                copyBtn: "कॉपी करें",
+                clearBtn: "साफ़ करें",
+                wordsCount: "शब्द (Words)",
+                charsCount: "अक्षर (Characters)",
+                sentencesCount: "वाक्य",
+                readTime: "पढ़ने का समय",
+                copiedMsg: "टेक्स्ट कॉपी हो गया है!",
+                seoHeading: "SmartTools Hub कैलकुलेटर का उपयोग क्यों करें?",
+                seoPara1: "SmartTools Hub भारतीय और वैश्विक उपयोगकर्ताओं के लिए 100% मुफ्त वित्तीय, स्वास्थ्य और उत्पादकता कैलकुलेटर प्रदान करता है। चाहे आप होम लोन ईएमआई की योजना बना रहे हों, जीएसटी बिल की जांच कर रहे हों, या हिंदी और अंग्रेजी में लेख लिख रहे हों, हमारे टूल्स बिना किसी डेटा को सेव किए सटीक परिणाम देते हैं।",
+                popularToolsTitle: "सभी मुफ्त टूल्स",
+                footerCopyright: "© 2026 SmartTools Hub. सर्वाधिकार सुरक्षित।",
+                aboutUs: "हमारे बारे में",
+                privacyPolicy: "गोपनीयता नीति",
+                contactUs: "संपर्क करें",
+                closeBtn: "बंद करें"
+            }
+        };
+
+        // Switch Language Function
+        function setLanguage(lang) {
+            currentLang = lang;
+            const enBtn = document.getElementById('btn-lang-en');
+            const hiBtn = document.getElementById('btn-lang-hi');
+
+            if (lang === 'en') {
+                enBtn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-indigo-600 shadow-sm";
+                hiBtn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900";
+                document.getElementById('word-input').placeholder = "Type or paste your English or Hindi text here...";
+            } else {
+                hiBtn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-indigo-600 shadow-sm";
+                enBtn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900";
+                document.getElementById('word-input').placeholder = "यहाँ अपना हिंदी या अंग्रेजी टेक्स्ट लिखें या पेस्ट करें...";
+            }
+
+            // Update all elements with data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            // Re-run dynamic calculations so labels update in chosen language
+            calculateEMI();
+            calculateAge();
+            calculateBMI();
+        }
+
+        // Switch Active Tool Tab
+        function switchTool(toolId) {
+            // Hide all sections
+            document.querySelectorAll('.tool-section').forEach(sec => sec.classList.add('hidden'));
+            // Show selected section
+            document.getElementById(`section-${toolId}`).classList.remove('hidden');
+
+            // Reset tab styles
+            document.querySelectorAll('.tool-tab').forEach(tab => {
+                tab.className = "tool-tab flex items-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50";
+            });
+
+            // Highlight active tab
+            const activeTab = document.getElementById(`tab-${toolId}`);
+            if (activeTab) {
+                activeTab.className = "tool-tab flex items-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm whitespace-nowrap transition-all bg-indigo-600 text-white shadow-md shadow-indigo-200";
+            }
+        }
+
+        // Helper: Sync Range Slider & Number Input
+        function syncSlider(inputId, sliderId) {
+            document.getElementById(sliderId).value = document.getElementById(inputId).value;
+        }
+        function syncInput(sliderId, inputId) {
+            document.getElementById(inputId).value = document.getElementById(sliderId).value;
+        }
+
+        // Format Currency in Indian Rupee Format
+        function formatINR(num) {
+            return '₹' + Math.round(num).toLocaleString('en-IN');
+        }
+
+        // 1. EMI CALCULATOR LOGIC
+        function calculateEMI() {
+            const P = parseFloat(document.getElementById('emi-amount').value) || 0;
+            const annualRate = parseFloat(document.getElementById('emi-rate').value) || 0;
+            const years = parseFloat(document.getElementById('emi-tenure').value) || 1;
+
+            const r = annualRate / 12 / 100;
+            const n = years * 12;
+
+            let emi = 0;
+            if (r === 0) {
+                emi = P / n;
+            } else {
+                emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+            }
+
+            const totalPayment = emi * n;
+            const totalInterest = totalPayment - P;
+
+            document.getElementById('emi-monthly-result').textContent = formatINR(emi);
+            document.getElementById('emi-principal-result').textContent = formatINR(P);
+            document.getElementById('emi-interest-result').textContent = formatINR(totalInterest);
+            document.getElementById('emi-total-result').textContent = formatINR(totalPayment);
+
+            const principalPct = totalPayment > 0 ? Math.round((P / totalPayment) * 100) : 100;
+            const interestPct = 100 - principalPct;
+
+            document.getElementById('emi-bar-principal').style.width = `${principalPct}%`;
+            if (currentLang === 'en') {
+                document.getElementById('emi-principal-pct').textContent = `Principal: ${principalPct}%`;
+                document.getElementById('emi-interest-pct').textContent = `Interest: ${interestPct}%`;
+            } else {
+                document.getElementById('emi-principal-pct').textContent = `मूल राशि: ${principalPct}%`;
+                document.getElementById('emi-interest-pct').textContent = `ब्याज: ${interestPct}%`;
+            }
+        }
+
+        // 2. GST CALCULATOR LOGIC
+        function setGstRate(rate) {
+            currentGstRate = rate;
+            document.querySelectorAll('.gst-rate-btn').forEach(btn => {
+                if (parseInt(btn.getAttribute('data-rate')) === rate) {
+                    btn.className = "gst-rate-btn py-2.5 rounded-xl font-bold text-sm border-2 border-indigo-600 bg-indigo-600 text-white";
+                } else {
+                    btn.className = "gst-rate-btn py-2.5 rounded-xl font-bold text-sm border border-slate-200 bg-slate-50 text-slate-700 hover:bg-indigo-50";
+                }
+            });
+            calculateGST();
+        }
+
+        function setGstType(type) {
+            currentGstType = type;
+            const exBtn = document.getElementById('gst-type-exclusive');
+            const inBtn = document.getElementById('gst-type-inclusive');
+
+            if (type === 'exclusive') {
+                exBtn.className = "py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-indigo-600 shadow-sm transition";
+                inBtn.className = "py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition";
+            } else {
+                inBtn.className = "py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-indigo-600 shadow-sm transition";
+                exBtn.className = "py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition";
+            }
+            calculateGST();
+        }
+
+        function calculateGST() {
+            const amount = parseFloat(document.getElementById('gst-amount').value) || 0;
+            let net = 0, gstAmt = 0, total = 0;
+
+            if (currentGstType === 'exclusive') {
+                net = amount;
+                gstAmt = (amount * currentGstRate) / 100;
+                total = net + gstAmt;
+            } else {
+                total = amount;
+                net = amount / (1 + currentGstRate / 100);
+                gstAmt = total - net;
+            }
+
+            const halfRate = currentGstRate / 2;
+            const halfTax = gstAmt / 2;
+
+            document.getElementById('gst-net-result').textContent = '₹' + net.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('gst-tax-result').textContent = (currentGstType === 'exclusive' ? '+ ' : '') + '₹' + gstAmt.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('cgst-label').textContent = `CGST (${halfRate}%)`;
+            document.getElementById('sgst-label').textContent = `SGST (${halfRate}%)`;
+            document.getElementById('cgst-result').textContent = '₹' + halfTax.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('sgst-result').textContent = '₹' + halfTax.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('gst-total-result').textContent = '₹' + total.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        // 3. AGE CALCULATOR LOGIC
+        function calculateAge() {
+            const dobInput = document.getElementById('age-dob').value;
+            const targetInput = document.getElementById('age-target').value;
+            if (!dobInput || !targetInput) return;
+
+            const dob = new Date(dobInput);
+            const target = new Date(targetInput);
+
+            if (dob > target) {
+                document.getElementById('age-years').textContent = '0';
+                document.getElementById('age-months').textContent = '0';
+                document.getElementById('age-days').textContent = '0';
+                return;
+            }
+
+            let years = target.getFullYear() - dob.getFullYear();
+            let months = target.getMonth() - dob.getMonth();
+            let days = target.getDate() - dob.getDate();
+
+            if (days < 0) {
+                months--;
+                const prevMonth = new Date(target.getFullYear(), target.getMonth(), 0);
+                days += prevMonth.getDate();
+            }
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            document.getElementById('age-years').textContent = years;
+            document.getElementById('age-months').textContent = months;
+            document.getElementById('age-days').textContent = days;
+
+            // Next birthday calculation
+            let nextBday = new Date(target.getFullYear(), dob.getMonth(), dob.getDate());
+            if (nextBday < target) {
+                nextBday.setFullYear(target.getFullYear() + 1);
+            }
+            const diffTime = Math.abs(nextBday - target);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+            document.getElementById('next-birthday-result').textContent = currentLang === 'en'
+                ? `${diffDays} Days remaining`
+                : `${diffDays} दिन शेष हैं`;
+        }
+
+        // 4. BMI CALCULATOR LOGIC
+        function calculateBMI() {
+            const heightCm = parseFloat(document.getElementById('bmi-height').value);
+            const weightKg = parseFloat(document.getElementById('bmi-weight').value);
+
+            document.getElementById('bmi-height-val').textContent = `${heightCm} cm`;
+            document.getElementById('bmi-weight-val').textContent = `${weightKg} kg`;
+
+            const heightM = heightCm / 100;
+            const bmi = weightKg / (heightM * heightM);
+            const bmiRounded = bmi.toFixed(1);
+
+            document.getElementById('bmi-score').textContent = bmiRounded;
+
+            const badge = document.getElementById('bmi-badge');
+            if (bmi < 18.5) {
+                badge.className = "inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-700";
+                badge.textContent = currentLang === 'en' ? "Underweight" : "कम वजन (Underweight)";
+            } else if (bmi < 25) {
+                badge.className = "inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700";
+                badge.textContent = currentLang === 'en' ? "Normal Weight" : "सामान्य वजन (Normal)";
+            } else if (bmi < 30) {
+                badge.className = "inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700";
+                badge.textContent = currentLang === 'en' ? "Overweight" : "अधिक वजन (Overweight)";
+            } else {
+                badge.className = "inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700";
+                badge.textContent = currentLang === 'en' ? "Obese" : "मोटापा (Obese)";
+            }
+
+            const minIdeal = (18.5 * heightM * heightM).toFixed(1);
+            const maxIdeal = (24.9 * heightM * heightM).toFixed(1);
+            document.getElementById('bmi-ideal-range').textContent = currentLang === 'en'
+                ? `Healthy weight for your height: ${minIdeal} kg – ${maxIdeal} kg`
+                : `आपकी ऊंचाई के लिए आदर्श वजन: ${minIdeal} kg – ${maxIdeal} kg`;
+        }
+
+        // 5. WORD COUNTER LOGIC
+        function analyzeText() {
+            const text = document.getElementById('word-input').value;
+            const trimmed = text.trim();
+
+            const words = trimmed === '' ? 0 : trimmed.split(/\s+/).length;
+            const chars = text.length;
+            const sentences = trimmed === '' ? 0 : trimmed.split(/[.!?।]+/).filter(s => s.trim().length > 0).length;
+            const readSeconds = Math.ceil((words / 200) * 60);
+
+            document.getElementById('stat-words').textContent = words;
+            document.getElementById('stat-chars').textContent = chars;
+            document.getElementById('stat-sentences').textContent = sentences;
+            document.getElementById('stat-readtime').textContent = readSeconds < 60 ? `${readSeconds}s` : `${Math.ceil(readSeconds / 60)}m`;
+        }
+
+        function copyWordText() {
+            const textarea = document.getElementById('word-input');
+            textarea.select();
+            document.execCommand('copy');
+            const toast = document.getElementById('copy-toast');
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2500);
+        }
+
+        function clearWordText() {
+            document.getElementById('word-input').value = '';
+            analyzeText();
+        }
+
+        // Modal Logic for AdSense Mandatory Pages
+        function openPolicyModal(type) {
+            const modal = document.getElementById('info-modal');
+            const title = document.getElementById('modal-title');
+            const body = document.getElementById('modal-body');
+
+            if (type === 'about') {
+                title.textContent = currentLang === 'en' ? 'About SmartTools Hub' : 'SmartTools Hub के बारे में';
+                body.innerHTML = currentLang === 'en'
+                    ? `<p>SmartTools Hub is a free online platform offering fast, accurate financial and everyday calculators in both English and Hindi.</p><p>Our mission is to simplify complex calculations like Loan EMI, GST, Age, and Health BMI for students, professionals, and business owners.</p>`
+                    : `<p>SmartTools Hub एक मुफ्त ऑनलाइन प्लेटफॉर्म है जो हिंदी और अंग्रेजी दोनों भाषाओं में तेज़ और सटीक कैलकुलेटर प्रदान करता है।</p><p>हमारा उद्देश्य छात्रों, पेशेवरों और व्यापारियों के लिए लोन EMI, GST, उम्र और BMI जैसी गणनाओं को सरल बनाना है।</p>`;
+            } else if (type === 'privacy') {
+                title.textContent = currentLang === 'en' ? 'Privacy Policy' : 'गोपनीयता नीति (Privacy Policy)';
+                body.innerHTML = `<p><strong>1. Data Privacy:</strong> All calculations run directly inside your browser. We do not store or transmit your personal financial numbers or text inputs to any server.</p><p><strong>2. Google AdSense & Cookies:</strong> We use third-party advertising companies (such as Google AdSense) to serve ads when you visit our website. These companies may use cookies to serve ads based on your prior visits.</p>`;
+            } else {
+                title.textContent = currentLang === 'en' ? 'Contact Us' : 'संपर्क करें (Contact Us)';
+                body.innerHTML = `<p>Have feedback, business inquiries, or tool suggestions? Reach out to our team:</p><p class="font-semibold text-indigo-600">Email: support@smarttoolshub.example.com</p><p>Response time: Within 24–48 business hours.</p>`;
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closePolicyModal() {
+            document.getElementById('info-modal').classList.add('hidden');
+        }
+
+        // Initialize Default Values on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('age-target').value = today;
+
+            calculateEMI();
+            calculateGST();
+            calculateAge();
+            calculateBMI();
+            analyzeText();
+        });
+    </script>
+</body>
+</html>
